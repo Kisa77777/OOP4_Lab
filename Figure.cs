@@ -41,7 +41,7 @@ namespace OOP4_Lab.Figures
             color = newColor;
         }
 
-        public void Move(int dx, int dy, Rectangle bounds)
+        public void Move(int dx, int dy, System.Drawing.Rectangle bounds)
         {
             int newX = x + dx;
             int newY = y + dy;
@@ -55,7 +55,7 @@ namespace OOP4_Lab.Figures
             }
         }
 
-        public void ChangeSize(int dw, int dh, Rectangle bounds)
+        public void ChangeSize(int dw, int dh, System.Drawing.Rectangle bounds)
         {
             int newWidth = width + dw;
             int newHeight = height + dh;
