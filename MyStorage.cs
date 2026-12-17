@@ -1,8 +1,30 @@
-﻿using System;
+﻿using System.Collections.Generic;
+using OOP4_Lab.Figures;
 
-public class Class1
+namespace OOP4_Lab
 {
-	public Class1()
-	{
-	}
+    class MyStorage
+    {
+        private List<Figure> figures = new List<Figure>();
+
+        public int GetCount()
+        {
+            return figures.Count;
+        }
+
+        public void Add(Figure figure)
+        {
+            figures.Add(figure);
+        }
+
+        public Figure GetObject(int index)
+        {
+            return figures[index];
+        }
+
+        public void RemoveAt(int index)
+        {
+            figures.RemoveAt(index);
+        }
+    }
 }
