@@ -14,13 +14,22 @@ namespace OOP4_Lab
     {
         private MyStorage storage = new MyStorage();
         private string selectedFigure = "Circle";
+        private List<Figure> selectedObjects = new List<Figure>();
+        private bool isDragging = false;
+        private Point lastMousePosition;
         public Form1()
         {
             InitializeComponent();
+            typeof(Control).GetProperty(
+                "DoubleBuffered",
+                System.Reflection.BindingFlags.NonPublic |
+                System.Reflection.BindingFlags.Instance
+            ).SetValue(drawingPanel, true, null);
             DoubleBuffered = true;
 
             figureComboBox.Items.AddRange(new string[]
         {
+            "Выделение",
             "Circle",
             "Square",
             "Rectangle",
@@ -29,11 +38,15 @@ namespace OOP4_Lab
             "Line"
         });
 
-        figureComboBox.SelectedIndex = 0;
         figureComboBox.SelectedIndexChanged += FigureComboBox_SelectedIndexChanged;
+        figureComboBox.SelectedIndex = 0;
+        selectedFigure = "Выделение";
 
         drawingPanel.Paint += DrawingPanel_Paint;
         drawingPanel.MouseClick += DrawingPanel_MouseClick;
+        drawingPanel.MouseDown += DrawingPanel_MouseDown;
+        drawingPanel.MouseMove += DrawingPanel_MouseMove;
+        drawingPanel.MouseUp += DrawingPanel_MouseUp;
         }
         private void DrawingPanel_Paint(object sender, PaintEventArgs e)
         {
@@ -46,6 +59,8 @@ namespace OOP4_Lab
         private void DrawingPanel_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button != MouseButtons.Left)
+                return;
+            if (selectedFigure == "Выделение")
                 return;
 
             Figure figure = null;
@@ -88,6 +103,104 @@ namespace OOP4_Lab
         private void FigureComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             selectedFigure = figureComboBox.SelectedItem.ToString();
+        }
+
+        private void DrawingPanel_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left)
+                return;
+
+            if (selectedFigure != "Выделение")
+                return;
+
+            Figure clickedFigure = null;
+
+            // Ищем фигуру под курсором
+            for (int i = storage.GetCount() - 1; i >= 0; i--)
+            {
+                if (storage.GetObject(i).Contains(e.Location))
+                {
+                    clickedFigure = storage.GetObject(i);
+                    break;
+                }
+            }
+
+            bool ctrlPressed = (Control.ModifierKeys & Keys.Control) != 0;
+
+            if (clickedFigure == null)
+            {
+                if (!ctrlPressed)
+                {
+                    foreach (Figure figure in selectedObjects)
+                        figure.SetSelected(false);
+
+                    selectedObjects.Clear();
+                }
+
+                isDragging = false;
+            }
+            else if (selectedObjects.Contains(clickedFigure))
+            {
+                if (ctrlPressed)
+                {
+                    selectedObjects.Remove(clickedFigure);
+                    clickedFigure.SetSelected(false);
+                    isDragging = false;
+                }
+                else
+                {
+                    // Начинаем перемещать всю группу
+                    isDragging = true;
+                    lastMousePosition = e.Location;
+                }
+            }
+            else
+            {
+                if (!ctrlPressed)
+                {
+                    foreach (Figure figure in selectedObjects)
+                        figure.SetSelected(false);
+
+                    selectedObjects.Clear();
+                }
+
+                selectedObjects.Add(clickedFigure);
+                clickedFigure.SetSelected(true);
+
+                isDragging = true;
+                lastMousePosition = e.Location;
+            }
+
+            drawingPanel.Invalidate();
+        }
+
+        private void DrawingPanel_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (isDragging && selectedObjects.Count > 0)
+            {
+                int dx = e.X - lastMousePosition.X;
+                int dy = e.Y - lastMousePosition.Y;
+
+                foreach (Figure figure in selectedObjects)
+                {
+                    figure.Move(
+                        dx,
+                        dy,
+                        new System.Drawing.Rectangle(
+                            0, 0,
+                            drawingPanel.ClientSize.Width,
+                            drawingPanel.ClientSize.Height
+                        )
+                    );
+                }
+
+                lastMousePosition = e.Location;
+                drawingPanel.Invalidate();
+            }
+        }
+        private void DrawingPanel_MouseUp(object sender, MouseEventArgs e)
+        {
+            isDragging = false;
         }
     }
 }

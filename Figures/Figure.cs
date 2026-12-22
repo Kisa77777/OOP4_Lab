@@ -18,7 +18,7 @@ namespace OOP4_Lab.Figures
             this.y = y;
             this.width = width;
             this.height = height;
-            color = Color.Black;
+            color = Color.FromArgb(145, 201, 232);
             isSelected = false;
         }
 
