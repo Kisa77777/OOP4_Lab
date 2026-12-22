@@ -55,10 +55,10 @@ namespace OOP4_Lab.Figures
             }
         }
 
-        public void ChangeSize(int dw, int dh, System.Drawing.Rectangle bounds)
+        public void ChangeSize(int change, System.Drawing.Rectangle bounds)
         {
-            int newWidth = width + dw;
-            int newHeight = height + dh;
+            int newWidth = width + change;
+            int newHeight = height + change;
 
             if (newWidth <= 0 || newHeight <= 0)
                 return;

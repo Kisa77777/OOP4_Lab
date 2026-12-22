@@ -17,6 +17,26 @@ namespace OOP4_Lab
         private List<Figure> selectedObjects = new List<Figure>();
         private bool isDragging = false;
         private Point lastMousePosition;
+        private void ChangeColor()
+        {
+            if (selectedObjects.Count == 0)
+                return;
+
+            using (ColorDialog colorDialog = new ColorDialog())
+            {
+                colorDialog.Color = selectedObjects[0].GetColor();
+
+                if (colorDialog.ShowDialog() == DialogResult.OK)
+                {
+                    foreach (Figure figure in selectedObjects)
+                    {
+                        figure.SetColor(colorDialog.Color);
+                    }
+
+                    drawingPanel.Invalidate();
+                }
+            }
+        }
         public Form1()
         {   
             InitializeComponent();
@@ -206,9 +226,9 @@ namespace OOP4_Lab
         }
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
+            // Удаление выделенных фигур
             if (e.KeyCode == Keys.Delete)
             {
-                // Удаляем все выделенные фигуры
                 for (int i = storage.GetCount() - 1; i >= 0; i--)
                 {
                     Figure figure = storage.GetObject(i);
@@ -219,10 +239,42 @@ namespace OOP4_Lab
                     }
                 }
 
-                // Очищаем список выделенных фигур
                 selectedObjects.Clear();
-
                 isDragging = false;
+
+                drawingPanel.Invalidate();
+            }
+
+            // Изменение цвета
+            if (e.Control && e.Shift && e.KeyCode == Keys.C)
+            {
+                ChangeColor();
+            }
+            // Увеличение и уменьшение размера
+            if (e.KeyCode == Keys.Add || e.KeyCode == Keys.Oemplus)
+            {
+                foreach (Figure figure in selectedObjects)
+                {
+                    figure.ChangeSize(10, new System.Drawing.Rectangle(
+                        0, 0,
+                        drawingPanel.ClientSize.Width,
+                        drawingPanel.ClientSize.Height
+                    ));
+                }
+
+                drawingPanel.Invalidate();
+            }
+
+            if (e.KeyCode == Keys.Subtract || e.KeyCode == Keys.OemMinus)
+            {
+                foreach (Figure figure in selectedObjects)
+                {
+                    figure.ChangeSize(-10, new System.Drawing.Rectangle(
+                        0, 0,
+                        drawingPanel.ClientSize.Width,
+                        drawingPanel.ClientSize.Height
+                    ));
+                }
 
                 drawingPanel.Invalidate();
             }
