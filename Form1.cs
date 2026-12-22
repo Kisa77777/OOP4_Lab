@@ -317,5 +317,104 @@ namespace OOP4_Lab
                 e.SuppressKeyPress = true;
             }
         }
+
+        private void выделениеToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Выделение";
+            figureComboBox.SelectedItem = "Выделение";
+        }
+
+        private void выходToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void удалитьToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form1_KeyDown(this, new KeyEventArgs(Keys.Delete));
+        }
+
+        private void изменитьЦветToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ChangeColor();
+        }
+
+        private void кругToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Circle";
+            figureComboBox.SelectedItem = "Circle";
+        }
+
+        private void квадратToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Square";
+            figureComboBox.SelectedItem = "Square";
+        }
+
+        private void прямоугольникToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Rectangle";
+            figureComboBox.SelectedItem = "Rectangle";
+        }
+
+        private void эллипсToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Ellipse";
+            figureComboBox.SelectedItem = "Ellipse";
+        }
+
+        private void треугольникToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Triangle";
+            figureComboBox.SelectedItem = "Triangle";
+        }
+
+        private void отрезокToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Line";
+            figureComboBox.SelectedItem = "Line";
+        }
+
+        private void squareToolStripButton_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Square";
+            figureComboBox.SelectedItem = "Square";
+        }
+
+        private void selectToolStripButton_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Выделение";
+            figureComboBox.SelectedItem = "Выделение";
+        }
+
+        private void circleToolStripButton_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Circle";
+            figureComboBox.SelectedItem = "Circle";
+        }
+
+        private void rectangleToolStripButton_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Rectangle";
+            figureComboBox.SelectedItem = "Rectangle";
+        }
+
+        private void ellipseToolStripButton_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Ellipse";
+            figureComboBox.SelectedItem = "Ellipse";
+        }
+
+        private void triangleToolStripButton_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Triangle";
+            figureComboBox.SelectedItem = "Triangle";
+        }
+
+        private void lineToolStripButton_Click(object sender, EventArgs e)
+        {
+            selectedFigure = "Line";
+            figureComboBox.SelectedItem = "Line";
+        }
     }
 }
