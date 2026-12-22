@@ -76,7 +76,7 @@
             this.drawingPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.drawingPanel.Location = new System.Drawing.Point(0, 0);
             this.drawingPanel.Name = "drawingPanel";
-            this.drawingPanel.Size = new System.Drawing.Size(800, 450);
+            this.drawingPanel.Size = new System.Drawing.Size(800, 561);
             this.drawingPanel.TabIndex = 1;
             // 
             // menuStrip1
@@ -282,9 +282,10 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(800, 561);
             this.Controls.Add(this.drawingPanel);
             this.MainMenuStrip = this.menuStrip1;
+            this.MinimumSize = new System.Drawing.Size(400, 600);
             this.Name = "Form1";
             this.Text = "Form1";
             this.drawingPanel.ResumeLayout(false);

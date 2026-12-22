@@ -198,27 +198,41 @@ namespace OOP4_Lab
 
         private void DrawingPanel_MouseMove(object sender, MouseEventArgs e)
         {
-            if (isDragging && selectedObjects.Count > 0)
-            {
-                int dx = e.X - lastMousePosition.X;
-                int dy = e.Y - lastMousePosition.Y;
+            if (!isDragging || selectedObjects.Count == 0)
+                return;
 
+            int dx = e.X - lastMousePosition.X;
+            int dy = e.Y - lastMousePosition.Y;
+
+            System.Drawing.Rectangle bounds = new System.Drawing.Rectangle(
+                0, 0,
+                drawingPanel.ClientSize.Width,
+                drawingPanel.ClientSize.Height
+            );
+
+            bool canMoveAll = true;
+
+            // Проверяем возможность перемещения всех фигур
+            foreach (Figure figure in selectedObjects)
+            {
+                if (!figure.CanMove(dx, dy, bounds))
+                {
+                    canMoveAll = false;
+                    break;
+                }
+            }
+
+            // Перемещаем группу только если все фигуры могут двигаться
+            if (canMoveAll)
+            {
                 foreach (Figure figure in selectedObjects)
                 {
-                    figure.Move(
-                        dx,
-                        dy,
-                        new System.Drawing.Rectangle(
-                            0, 0,
-                            drawingPanel.ClientSize.Width,
-                            drawingPanel.ClientSize.Height
-                        )
-                    );
+                    figure.Move(dx, dy, bounds);
                 }
-
-                lastMousePosition = e.Location;
-                drawingPanel.Invalidate();
             }
+
+            lastMousePosition = e.Location;
+            drawingPanel.Invalidate();
         }
         private void DrawingPanel_MouseUp(object sender, MouseEventArgs e)
         {

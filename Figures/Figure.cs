@@ -41,17 +41,22 @@ namespace OOP4_Lab.Figures
             color = newColor;
         }
 
-        public void Move(int dx, int dy, System.Drawing.Rectangle bounds)
+        public bool CanMove(int dx, int dy, System.Drawing.Rectangle bounds)
         {
             int newX = x + dx;
             int newY = y + dy;
 
-            if (newX >= 0 && newY >= 0 &&
-                newX + width <= bounds.Width &&
-                newY + height <= bounds.Height)
+            return newX >= 0 && newY >= 0 &&
+                   newX + width <= bounds.Width &&
+                   newY + height <= bounds.Height;
+        }
+
+        public void Move(int dx, int dy, System.Drawing.Rectangle bounds)
+        {
+            if (CanMove(dx, dy, bounds))
             {
-                x = newX;
-                y = newY;
+                x += dx;
+                y += dy;
             }
         }
 
