@@ -18,8 +18,10 @@ namespace OOP4_Lab
         private bool isDragging = false;
         private Point lastMousePosition;
         public Form1()
-        {
+        {   
             InitializeComponent();
+            KeyPreview = true;
+            KeyDown += Form1_KeyDown;
             typeof(Control).GetProperty(
                 "DoubleBuffered",
                 System.Reflection.BindingFlags.NonPublic |
@@ -201,6 +203,29 @@ namespace OOP4_Lab
         private void DrawingPanel_MouseUp(object sender, MouseEventArgs e)
         {
             isDragging = false;
+        }
+        private void Form1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Delete)
+            {
+                // Удаляем все выделенные фигуры
+                for (int i = storage.GetCount() - 1; i >= 0; i--)
+                {
+                    Figure figure = storage.GetObject(i);
+
+                    if (selectedObjects.Contains(figure))
+                    {
+                        storage.RemoveAt(i);
+                    }
+                }
+
+                // Очищаем список выделенных фигур
+                selectedObjects.Clear();
+
+                isDragging = false;
+
+                drawingPanel.Invalidate();
+            }
         }
     }
 }
