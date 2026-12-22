@@ -278,6 +278,44 @@ namespace OOP4_Lab
 
                 drawingPanel.Invalidate();
             }
+            // Перемещение стрелками клавиатуры
+            int dx = 0;
+            int dy = 0;
+
+            if (e.KeyCode == Keys.Left)
+                dx = -5;
+            else if (e.KeyCode == Keys.Right)
+                dx = 5;
+            else if (e.KeyCode == Keys.Up)
+                dy = -5;
+            else if (e.KeyCode == Keys.Down)
+                dy = 5;
+
+            if (dx != 0 || dy != 0)
+            {
+                foreach (Figure figure in selectedObjects)
+                {
+                    figure.Move(
+                        dx,
+                        dy,
+                        new System.Drawing.Rectangle(
+                            0, 0,
+                            drawingPanel.ClientSize.Width,
+                            drawingPanel.ClientSize.Height
+                        )
+                    );
+                }
+
+                drawingPanel.Invalidate();
+            }
+            if (e.KeyCode == Keys.Left ||
+                e.KeyCode == Keys.Right ||
+                e.KeyCode == Keys.Up ||
+                e.KeyCode == Keys.Down)
+            {
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+            }
         }
     }
 }
