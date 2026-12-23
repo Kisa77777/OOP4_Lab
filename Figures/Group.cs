@@ -116,5 +116,28 @@ namespace OOP4_Lab.Figures
                 }
             }
         }
+        // Проверка возможности изменения размера всей группы
+        public override bool CanChangeSize(int change, System.Drawing.Rectangle bounds)
+        {
+            foreach (Figure figure in figures)
+            {
+                if (!figure.CanChangeSize(change, bounds))
+                    return false;
+            }
+
+            return true;
+        }
+
+        // Изменение размера всех объектов группы
+        public override void ChangeSize(int change, System.Drawing.Rectangle bounds)
+        {
+            if (CanChangeSize(change, bounds))
+            {
+                foreach (Figure figure in figures)
+                {
+                    figure.ChangeSize(change, bounds);
+                }
+            }
+        }
     }
 }

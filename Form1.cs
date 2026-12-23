@@ -419,5 +419,46 @@ namespace OOP4_Lab
         {
             selectedFigure = "Line";
         }
+        // Группировка выделенных объектов
+        private void groupToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (selectedObjects.Count < 2)
+                return;
+
+            Group group = storage.GroupSelected(selectedObjects);
+
+            if (group != null)
+            {
+                foreach (Figure figure in selectedObjects)
+                    figure.SetSelected(false);
+
+                selectedObjects.Clear();
+
+                group.SetSelected(true);
+                selectedObjects.Add(group);
+            }
+
+            drawingPanel.Invalidate();
+        }
+
+        // Разгруппировка выбранной группы
+        private void ungroupToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (selectedObjects.Count != 1)
+                return;
+
+            Group group = selectedObjects[0] as Group;
+
+            if (group == null)
+                return;
+
+            group.SetSelected(false);
+
+            storage.Ungroup(group);
+
+            selectedObjects.Clear();
+
+            drawingPanel.Invalidate();
+        }
     }
 }
