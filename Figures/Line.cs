@@ -3,10 +3,11 @@ using System.Drawing;
 
 namespace OOP4_Lab.Figures
 {
-    class Line : Figure
+    public class Line : Figure
     {
         public Line(int x, int y) : base(x, y, 80, 60)
         {
+            color = Color.Black;
         }
 
         public override void Draw(Graphics graphics)

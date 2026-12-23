@@ -2,7 +2,7 @@
 
 namespace OOP4_Lab.Figures
 {
-    class Rectangle : Figure
+    public class Rectangle : Figure
     {
         public Rectangle(int x, int y)
             : base(x, y, 80, 50)

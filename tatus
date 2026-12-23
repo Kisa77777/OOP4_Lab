@@ -1,0 +1,21 @@
+0e64671 | 2026-12-16 | Добавьте файлы проекта.
+ .gitattributes                   |  63 [32m+++++++[m
+ .gitignore                       | 363 [32m+++++++++++++++++++++++++++++++++++++++[m
+ App.config                       |   6 [32m+[m
+ Figure.cs                        |   1 [32m+[m
+ Form1.Designer.cs                |  40 [32m+++++[m
+ Form1.cs                         |  20 [32m+++[m
+ MyStorage.cs                     |   8 [32m+[m
+ OOP4_Lab.csproj                  |  80 [32m+++++++++[m
+ OOP4_Lab.sln                     |  35 [32m++++[m
+ Program.cs                       |  22 [32m+++[m
+ Properties/AssemblyInfo.cs       |  33 [32m++++[m
+ Properties/Resources.Designer.cs |  71 [32m++++++++[m
+ Properties/Resources.resx        | 117 [32m+++++++++++++[m
+ Properties/Settings.Designer.cs  |  30 [32m++++[m
+ Properties/Settings.settings     |   7 [32m+[m
+ 15 files changed, 896 insertions(+)
+
+ca3928a | 2026-12-16 | Добавлен базовый класс Figure
+ -files | 22 [32m++++++++++++++++++++++[m
+ 1 file changed, 22 insertions(+)

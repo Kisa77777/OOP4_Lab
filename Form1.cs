@@ -13,7 +13,7 @@ namespace OOP4_Lab
     public partial class Form1 : Form
     {
         private MyStorage storage = new MyStorage();
-        private string selectedFigure = "Circle";
+        private string selectedFigure = "Выделение";
         private List<Figure> selectedObjects = new List<Figure>();
         private bool isDragging = false;
         private Point lastMousePosition;
@@ -48,21 +48,6 @@ namespace OOP4_Lab
                 System.Reflection.BindingFlags.Instance
             ).SetValue(drawingPanel, true, null);
             DoubleBuffered = true;
-
-            figureComboBox.Items.AddRange(new string[]
-        {
-            "Выделение",
-            "Circle",
-            "Square",
-            "Rectangle",
-            "Ellipse",
-            "Triangle",
-            "Line"
-        });
-
-        figureComboBox.SelectedIndexChanged += FigureComboBox_SelectedIndexChanged;
-        figureComboBox.SelectedIndex = 0;
-        selectedFigure = "Выделение";
 
         drawingPanel.Paint += DrawingPanel_Paint;
         drawingPanel.MouseClick += DrawingPanel_MouseClick;
@@ -114,17 +99,17 @@ namespace OOP4_Lab
                     break;
             }
 
-            if (figure != null &&
-                e.X + 80 <= drawingPanel.ClientSize.Width &&
-                e.Y + 60 <= drawingPanel.ClientSize.Height)
+            System.Drawing.Rectangle bounds = new System.Drawing.Rectangle(
+                0, 0,
+                drawingPanel.ClientSize.Width,
+                drawingPanel.ClientSize.Height
+            );
+
+            if (figure != null && figure.CanMove(0, 0, bounds))
             {
                 storage.Add(figure);
                 drawingPanel.Invalidate();
             }
-        }
-        private void FigureComboBox_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            selectedFigure = figureComboBox.SelectedItem.ToString();
         }
 
         private void DrawingPanel_MouseDown(object sender, MouseEventArgs e)
@@ -265,29 +250,36 @@ namespace OOP4_Lab
                 ChangeColor();
             }
             // Увеличение и уменьшение размера
+            int change = 0;
+
             if (e.KeyCode == Keys.Add || e.KeyCode == Keys.Oemplus)
+                change = 10;
+            else if (e.KeyCode == Keys.Subtract || e.KeyCode == Keys.OemMinus)
+                change = -10;
+
+            if (change != 0 && selectedObjects.Count > 0)
             {
+                System.Drawing.Rectangle bounds = new System.Drawing.Rectangle(
+                    0, 0,
+                    drawingPanel.ClientSize.Width,
+                    drawingPanel.ClientSize.Height
+                );
+
+                bool canChangeAll = true;
+
                 foreach (Figure figure in selectedObjects)
                 {
-                    figure.ChangeSize(10, new System.Drawing.Rectangle(
-                        0, 0,
-                        drawingPanel.ClientSize.Width,
-                        drawingPanel.ClientSize.Height
-                    ));
+                    if (!figure.CanChangeSize(change, bounds))
+                    {
+                        canChangeAll = false;
+                        break;
+                    }
                 }
 
-                drawingPanel.Invalidate();
-            }
-
-            if (e.KeyCode == Keys.Subtract || e.KeyCode == Keys.OemMinus)
-            {
-                foreach (Figure figure in selectedObjects)
+                if (canChangeAll)
                 {
-                    figure.ChangeSize(-10, new System.Drawing.Rectangle(
-                        0, 0,
-                        drawingPanel.ClientSize.Width,
-                        drawingPanel.ClientSize.Height
-                    ));
+                    foreach (Figure figure in selectedObjects)
+                        figure.ChangeSize(change, bounds);
                 }
 
                 drawingPanel.Invalidate();
@@ -305,23 +297,34 @@ namespace OOP4_Lab
             else if (e.KeyCode == Keys.Down)
                 dy = 5;
 
-            if (dx != 0 || dy != 0)
+            if ((dx != 0 || dy != 0) && selectedObjects.Count > 0)
             {
+                System.Drawing.Rectangle bounds = new System.Drawing.Rectangle(
+                    0, 0,
+                    drawingPanel.ClientSize.Width,
+                    drawingPanel.ClientSize.Height
+                );
+
+                bool canMoveAll = true;
+
                 foreach (Figure figure in selectedObjects)
                 {
-                    figure.Move(
-                        dx,
-                        dy,
-                        new System.Drawing.Rectangle(
-                            0, 0,
-                            drawingPanel.ClientSize.Width,
-                            drawingPanel.ClientSize.Height
-                        )
-                    );
+                    if (!figure.CanMove(dx, dy, bounds))
+                    {
+                        canMoveAll = false;
+                        break;
+                    }
+                }
+
+                if (canMoveAll)
+                {
+                    foreach (Figure figure in selectedObjects)
+                        figure.Move(dx, dy, bounds);
                 }
 
                 drawingPanel.Invalidate();
             }
+
             if (e.KeyCode == Keys.Left ||
                 e.KeyCode == Keys.Right ||
                 e.KeyCode == Keys.Up ||
@@ -335,7 +338,6 @@ namespace OOP4_Lab
         private void выделениеToolStripMenuItem_Click(object sender, EventArgs e)
         {
             selectedFigure = "Выделение";
-            figureComboBox.SelectedItem = "Выделение";
         }
 
         private void выходToolStripMenuItem_Click(object sender, EventArgs e)
@@ -356,79 +358,66 @@ namespace OOP4_Lab
         private void кругToolStripMenuItem_Click(object sender, EventArgs e)
         {
             selectedFigure = "Circle";
-            figureComboBox.SelectedItem = "Circle";
         }
 
         private void квадратToolStripMenuItem_Click(object sender, EventArgs e)
         {
             selectedFigure = "Square";
-            figureComboBox.SelectedItem = "Square";
         }
 
         private void прямоугольникToolStripMenuItem_Click(object sender, EventArgs e)
         {
             selectedFigure = "Rectangle";
-            figureComboBox.SelectedItem = "Rectangle";
         }
 
         private void эллипсToolStripMenuItem_Click(object sender, EventArgs e)
         {
             selectedFigure = "Ellipse";
-            figureComboBox.SelectedItem = "Ellipse";
         }
 
         private void треугольникToolStripMenuItem_Click(object sender, EventArgs e)
         {
             selectedFigure = "Triangle";
-            figureComboBox.SelectedItem = "Triangle";
         }
 
         private void отрезокToolStripMenuItem_Click(object sender, EventArgs e)
         {
             selectedFigure = "Line";
-            figureComboBox.SelectedItem = "Line";
         }
 
         private void squareToolStripButton_Click(object sender, EventArgs e)
         {
             selectedFigure = "Square";
-            figureComboBox.SelectedItem = "Square";
         }
 
         private void selectToolStripButton_Click(object sender, EventArgs e)
         {
             selectedFigure = "Выделение";
-            figureComboBox.SelectedItem = "Выделение";
         }
 
         private void circleToolStripButton_Click(object sender, EventArgs e)
         {
             selectedFigure = "Circle";
-            figureComboBox.SelectedItem = "Circle";
         }
 
         private void rectangleToolStripButton_Click(object sender, EventArgs e)
         {
             selectedFigure = "Rectangle";
-            figureComboBox.SelectedItem = "Rectangle";
         }
 
         private void ellipseToolStripButton_Click(object sender, EventArgs e)
         {
             selectedFigure = "Ellipse";
-            figureComboBox.SelectedItem = "Ellipse";
         }
 
         private void triangleToolStripButton_Click(object sender, EventArgs e)
         {
             selectedFigure = "Triangle";
-            figureComboBox.SelectedItem = "Triangle";
         }
 
         private void lineToolStripButton_Click(object sender, EventArgs e)
         {
             selectedFigure = "Line";
-            figureComboBox.SelectedItem = "Line";
         }
     }
 }

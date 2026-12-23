@@ -2,7 +2,7 @@
 
 namespace OOP4_Lab.Figures
 {
-    class Ellipse : Figure
+    public class Ellipse : Figure
     {
         public Ellipse(int x, int y)
             : base(x, y, 80, 50)

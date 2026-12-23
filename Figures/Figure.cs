@@ -18,7 +18,7 @@ namespace OOP4_Lab.Figures
             this.y = y;
             this.width = width;
             this.height = height;
-            color = Color.FromArgb(145, 201, 232);
+            color = Color.White;
             isSelected = false;
         }
 
@@ -26,7 +26,7 @@ namespace OOP4_Lab.Figures
 
         public abstract bool Contains(Point point);
 
-        public void SetSelected(bool selected)
+        public virtual void SetSelected(bool selected)
         {
             isSelected = selected;
         }
@@ -36,22 +36,34 @@ namespace OOP4_Lab.Figures
             return isSelected;
         }
 
-        public void SetColor(Color newColor)
+        public virtual void SetColor(Color newColor)
         {
             color = newColor;
         }
 
-        public bool CanMove(int dx, int dy, System.Drawing.Rectangle bounds)
+        public Color GetColor()
         {
-            int newX = x + dx;
-            int newY = y + dy;
-
-            return newX >= 0 && newY >= 0 &&
-                   newX + width <= bounds.Width &&
-                   newY + height <= bounds.Height;
+            return color;
         }
 
-        public void Move(int dx, int dy, System.Drawing.Rectangle bounds)
+        public virtual System.Drawing.Rectangle GetBounds()
+        {
+            return new System.Drawing.Rectangle(x, y, width, height);
+        }
+
+        public virtual bool CanMove(int dx, int dy, System.Drawing.Rectangle bounds)
+        {
+            System.Drawing.Rectangle current = GetBounds();
+
+            int newX = current.X + dx;
+            int newY = current.Y + dy;
+
+            return newX >= 0 && newY >= 0 &&
+                   newX + current.Width <= bounds.Width &&
+                   newY + current.Height <= bounds.Height;
+        }
+
+        public virtual void Move(int dx, int dy, System.Drawing.Rectangle bounds)
         {
             if (CanMove(dx, dy, bounds))
             {
@@ -60,25 +72,34 @@ namespace OOP4_Lab.Figures
             }
         }
 
-        public void ChangeSize(int change, System.Drawing.Rectangle bounds)
+        public virtual bool CanChangeSize(int change, System.Drawing.Rectangle bounds)
         {
             int newWidth = width + change;
             int newHeight = height + change;
 
             if (newWidth <= 0 || newHeight <= 0)
-                return;
+                return false;
 
-            if (x + newWidth <= bounds.Width &&
-                y + newHeight <= bounds.Height)
-            {
-                width = newWidth;
-                height = newHeight;
-            }
+            if (change < 0)
+                return true;
+
+            int newX = x - change / 2;
+            int newY = y - change / 2;
+
+            return newX >= 0 && newY >= 0 &&
+                   newX + newWidth <= bounds.Width &&
+                   newY + newHeight <= bounds.Height;
         }
 
-        public Color GetColor()
+        public virtual void ChangeSize(int change, System.Drawing.Rectangle bounds)
         {
-            return color;
+            if (CanChangeSize(change, bounds))
+            {
+                x -= change / 2;
+                y -= change / 2;
+                width += change;
+                height += change;
+            }
         }
     }
 }

@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
-            this.figureComboBox = new System.Windows.Forms.ComboBox();
             this.drawingPanel = new System.Windows.Forms.Panel();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.файлToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -58,20 +57,10 @@
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
-            // figureComboBox
-            // 
-            this.figureComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.figureComboBox.FormattingEnabled = true;
-            this.figureComboBox.Location = new System.Drawing.Point(36, 65);
-            this.figureComboBox.Name = "figureComboBox";
-            this.figureComboBox.Size = new System.Drawing.Size(121, 21);
-            this.figureComboBox.TabIndex = 0;
-            // 
             // drawingPanel
             // 
             this.drawingPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.drawingPanel.Controls.Add(this.toolStrip1);
-            this.drawingPanel.Controls.Add(this.figureComboBox);
             this.drawingPanel.Controls.Add(this.menuStrip1);
             this.drawingPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.drawingPanel.Location = new System.Drawing.Point(0, 0);
@@ -210,6 +199,7 @@
             // 
             // selectToolStripButton
             // 
+            this.selectToolStripButton.BackColor = System.Drawing.Color.MistyRose;
             this.selectToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.selectToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("selectToolStripButton.Image")));
             this.selectToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -220,6 +210,7 @@
             // 
             // circleToolStripButton
             // 
+            this.circleToolStripButton.BackColor = System.Drawing.Color.PeachPuff;
             this.circleToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.circleToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("circleToolStripButton.Image")));
             this.circleToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -230,6 +221,7 @@
             // 
             // squareToolStripButton
             // 
+            this.squareToolStripButton.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.squareToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.squareToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("squareToolStripButton.Image")));
             this.squareToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -240,6 +232,7 @@
             // 
             // rectangleToolStripButton
             // 
+            this.rectangleToolStripButton.BackColor = System.Drawing.Color.MediumAquamarine;
             this.rectangleToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.rectangleToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("rectangleToolStripButton.Image")));
             this.rectangleToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -250,6 +243,7 @@
             // 
             // ellipseToolStripButton
             // 
+            this.ellipseToolStripButton.BackColor = System.Drawing.Color.PaleTurquoise;
             this.ellipseToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.ellipseToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("ellipseToolStripButton.Image")));
             this.ellipseToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -260,6 +254,7 @@
             // 
             // triangleToolStripButton
             // 
+            this.triangleToolStripButton.BackColor = System.Drawing.Color.LightSkyBlue;
             this.triangleToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.triangleToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("triangleToolStripButton.Image")));
             this.triangleToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -270,6 +265,7 @@
             // 
             // lineToolStripButton
             // 
+            this.lineToolStripButton.BackColor = System.Drawing.Color.Thistle;
             this.lineToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.lineToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("lineToolStripButton.Image")));
             this.lineToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -299,8 +295,6 @@
         }
 
         #endregion
-
-        private System.Windows.Forms.ComboBox figureComboBox;
         private System.Windows.Forms.Panel drawingPanel;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem файлToolStripMenuItem;

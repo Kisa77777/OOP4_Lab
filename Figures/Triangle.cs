@@ -2,7 +2,7 @@
 
 namespace OOP4_Lab.Figures
 {
-    class Triangle : Figure
+    public class Triangle : Figure
     {
         public Triangle(int x, int y) : base(x, y, 70, 60)
         {

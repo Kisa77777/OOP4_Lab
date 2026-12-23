@@ -1,8 +1,7 @@
 ﻿using System.Drawing;
-
 namespace OOP4_Lab.Figures
 {
-    class Circle : Figure
+    public class Circle : Figure
     {
         public Circle(int x, int y)
             : base(x, y, 50, 50)
