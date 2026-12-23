@@ -460,5 +460,33 @@ namespace OOP4_Lab
 
             drawingPanel.Invalidate();
         }
+        private void saveToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog dialog = new SaveFileDialog();
+            dialog.Filter = "Текстовые файлы (*.txt)|*.txt";
+            dialog.Title = "Сохранение фигур";
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                storage.SaveToFile(dialog.FileName);
+            }
+        }
+
+        private void loadToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog dialog = new OpenFileDialog();
+            dialog.Filter = "Текстовые файлы (*.txt)|*.txt";
+            dialog.Title = "Открытие файла";
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                storage.LoadFromFile(dialog.FileName);
+
+                selectedObjects.Clear();
+                selectedFigure = null;
+
+                drawingPanel.Invalidate();
+            }
+        }
     }
 }

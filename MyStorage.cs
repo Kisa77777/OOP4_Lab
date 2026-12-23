@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using OOP4_Lab.Figures;
+using System.IO;
 
 namespace OOP4_Lab
 {
@@ -71,6 +72,36 @@ namespace OOP4_Lab
             for (int i = 0; i < group.GetCount(); i++)
             {
                 figures.Insert(index + i, group.GetFigure(i));
+            }
+        }
+        public void SaveToFile(string fileName)
+        {
+            using (StreamWriter writer = new StreamWriter(fileName))
+            {
+                writer.WriteLine(figures.Count);
+
+                foreach (Figure figure in figures)
+                {
+                    figure.Save(writer);
+                }
+            }
+        }
+
+        public void LoadFromFile(string fileName)
+        {
+            using (StreamReader reader = new StreamReader(fileName))
+            {
+                int count = int.Parse(reader.ReadLine());
+
+                List<Figure> loadedFigures = new List<Figure>();
+
+                for (int i = 0; i < count; i++)
+                {
+                    Figure figure = FigureFactory.LoadFigure(reader);
+                    loadedFigures.Add(figure);
+                }
+
+                figures = loadedFigures;
             }
         }
     }

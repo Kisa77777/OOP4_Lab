@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.IO;
 
 namespace OOP4_Lab.Figures
 {
@@ -45,7 +46,24 @@ namespace OOP4_Lab.Figures
         {
             return color;
         }
+        public virtual void Save(StreamWriter writer)
+        {
+            writer.WriteLine(GetType().Name);
+            writer.WriteLine(x);
+            writer.WriteLine(y);
+            writer.WriteLine(width);
+            writer.WriteLine(height);
+            writer.WriteLine(color.ToArgb());
+        }
 
+        public virtual void Load(StreamReader reader)
+        {
+            x = int.Parse(reader.ReadLine());
+            y = int.Parse(reader.ReadLine());
+            width = int.Parse(reader.ReadLine());
+            height = int.Parse(reader.ReadLine());
+            color = Color.FromArgb(int.Parse(reader.ReadLine()));
+        }
         public virtual System.Drawing.Rectangle GetBounds()
         {
             return new System.Drawing.Rectangle(x, y, width, height);

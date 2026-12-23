@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Drawing;
+using System.IO;
 
 namespace OOP4_Lab.Figures
 {
@@ -137,6 +138,27 @@ namespace OOP4_Lab.Figures
                 {
                     figure.ChangeSize(change, bounds);
                 }
+            }
+        }
+        public override void Save(StreamWriter writer)
+        {
+            writer.WriteLine("Group");
+            writer.WriteLine(figures.Count);
+
+            foreach (Figure figure in figures)
+            {
+                figure.Save(writer);
+            }
+        }
+
+        public override void Load(StreamReader reader)
+        {
+            int count = int.Parse(reader.ReadLine());
+
+            for (int i = 0; i < count; i++)
+            {
+                Figure figure = FigureFactory.LoadFigure(reader);
+                figures.Add(figure);
             }
         }
     }
